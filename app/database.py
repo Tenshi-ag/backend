@@ -28,8 +28,14 @@ class Customer(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(254), unique=True)
-    status: Mapped[Status] = mapped_column(Enum(Status, create_constraint=True), default=Status.PENDING)
-    created_at: Mapped[str] = mapped_column(default=lambda: datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00","Z"))
+    status: Mapped[Status] = mapped_column(
+        Enum(Status, create_constraint=True), default=Status.PENDING
+    )
+    created_at: Mapped[str] = mapped_column(
+        default=lambda: (
+            datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        )
+    )
 
 
 def session() -> Iterator[Session]:
