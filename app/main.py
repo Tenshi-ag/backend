@@ -21,7 +21,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[os.getenv("DASHBOARD_ORIGIN", "http://localhost:5173")],
-    allow_methods=["GET", "POST", "PATCH"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
 Db = Annotated[Session, Depends(session)]
@@ -74,3 +74,8 @@ def get_customer(customer_id: Id, db: Db) -> Customer:
 )
 def change_status(customer_id: Id, data: Change, db: Db) -> Customer:
     return service.update(db, customer_id, data.status)
+
+
+@app.delete("/customers/{customer_id}", status_code=204, responses=missing)
+def delete_customer(customer_id: Id, db: Db) -> None:
+    service.delete(db, customer_id)

@@ -45,6 +45,15 @@ def test_flow(client):
     assert client.get("/customers?status=ACTIVE").json() == [row]
 
 
+def test_delete(client):
+    customer_id = client.post("/customers", json=data).json()["id"]
+    path = f"/customers/{customer_id}"
+    result = client.delete(path)
+    assert result.status_code == 204 and not result.content
+    assert client.get(path).status_code == 404
+    assert client.delete(path).status_code == 404
+
+
 def test_duplicate(client):
     client.post("/customers", json=data)
     assert (

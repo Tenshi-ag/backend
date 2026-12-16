@@ -45,3 +45,8 @@ def update(db: Session, customer_id: int, status: Status) -> Customer:
     customer.status = status
     db.commit()
     return customer
+
+
+def delete(db: Session, customer_id: int) -> None:
+    db.delete(get(db, customer_id))
+    db.commit()

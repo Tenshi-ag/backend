@@ -39,3 +39,9 @@ El contenedor aplica las migraciones al iniciar. Para cambios locales usa alembi
 Después de `alembic upgrade head`, ejecuta `python -m app.seed` desde la raíz del proyecto con el entorno activo. En Docker usa `docker exec <contenedor> python -m app.seed` con el contenedor en marcha.
 
 Se insertan hasta 12 clientes ficticios de los tres estados en la base SQLite configurada (SQLite 3.35 o posterior). Si un correo ya existe, se conserva el registro completo. Puedes repetir el comando sin duplicar datos. El arranque normal deja la carga a elección del usuario. Actualiza la lista en el dashboard después de ejecutarlo.
+
+## Eliminar un cliente
+
+`DELETE /customers/{customer_id}` elimina definitivamente el registro. Devuelve 204 sin cuerpo o 404 si el id no existe. Para probarlo, usa el id de un cliente temporal en Swagger o en Bash con `curl -i -X DELETE "$url/customers/$id"`. El seeder vuelve a insertar los ejemplos eliminados si se ejecuta otra vez.
+
+SQLAlchemy accede al archivo local customers.db. Alembic usa la misma DATABASE_URL. Consulta la revisión con `alembic current`. Estas operaciones no requieren otro servidor.
