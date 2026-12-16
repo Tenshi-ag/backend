@@ -33,3 +33,9 @@ docker run --rm -p 8000:8000 -v customers:/data -e DATABASE_URL=sqlite:////data/
 ```
 
 El contenedor aplica las migraciones al iniciar. Para cambios locales usa alembic revision --autogenerate -m descripcion y revisa el SQL antes de migrar. El downgrade inicial elimina la tabla.
+
+## Datos de demostración opcionales
+
+Después de `alembic upgrade head`, ejecuta `python -m app.seed` desde la raíz del proyecto con el entorno activo. En Docker usa `docker exec <contenedor> python -m app.seed` con el contenedor en marcha.
+
+Se insertan hasta 12 clientes ficticios de los tres estados en la base SQLite configurada (SQLite 3.35 o posterior). Si un correo ya existe, se conserva el registro completo. Puedes repetir el comando sin duplicar datos. El arranque normal deja la carga a elección del usuario. Actualiza la lista en el dashboard después de ejecutarlo.
