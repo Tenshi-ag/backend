@@ -7,7 +7,12 @@ class Input(BaseModel):
 
 
 class Create(Input):
-    name: str = Field(min_length=1, max_length=100, examples=["Juan Pérez"])
+    name: str = Field(
+        min_length=1,
+        max_length=100,
+        pattern=r"^\p{L}[\p{L}\p{M} .’'·-]*$",
+        examples=["Juan Pérez"],
+    )
     email: str = Field(
         max_length=254,
         pattern=r"^[a-z0-9_+%-]+(?:\.[a-z0-9_+%-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$",

@@ -65,7 +65,20 @@ def test_duplicate(client):
 
 
 @pytest.mark.parametrize(
-    "invalid", [{"email": "a@b"}, {"name": " "}, {"status": "ACTIVE"}]
+    "invalid",
+    [
+        {"email": "a@b"},
+        {"email": "fgfgfdgfd"},
+        {"email": "a..b@example.com"},
+        {"email": "a" * 65 + "@example.com"},
+        {"email": "ana@-example.com"},
+        {"name": " "},
+        {"name": "<b>Ana</b>"},
+        {"name": "Ana\x00Ruiz"},
+        {"name": "1234"},
+        {"name": "A" * 101},
+        {"status": "ACTIVE"},
+    ],
 )
 def test_input(client, invalid):
     assert client.post("/customers", json=data | invalid).status_code == 422
